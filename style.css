@@ -1,0 +1,152 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: #eef77c;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.converter-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icon-top img {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 14px;
+    width: 320px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 20px rgba(17, 17, 17, 0.1);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+label {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+select, input {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+}
+
+select:focus, input:focus {
+    border-color: #eef77c;
+}
+
+button {
+    background-color: #eef77c;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ecf56c;
+}
+
+.result {
+    border: 1px solid #eef77c;
+    border-radius: 10px;
+    margin-top: 20px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.currency-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.currency-icon {
+    width: 40px;
+box-shadow: 0 0 20px rgba(17, 17, 17, 0.1);
+}
+
+
+.arrow {
+    margin: 10px 0;
+}
+
+.arrow img {
+    width: 25px;
+}
+
+/* ---------- Responsividade ---------- */
+
+@media (max-width: 768px) {
+    body {
+        background-color: #eef77c;
+        padding: 30px 0;
+    }
+
+    .card {
+        width: 300px;
+        margin: 0 auto;
+    }
+
+    .icon-top img {
+        width: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        width: 280px;
+        padding: 15px;
+    }
+
+    button {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .currency-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .arrow img {
+        width: 20px;
+    }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Moedas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <section class="converter-section">
+            <div class="icon-top">
+                <img src="assets/logo 1.png" alt="Ícone de dinheiro">
+            </div>
+
+            <div class="card">
+                <div class="input-group">
+                    <label>Converter de</label>
+                    <select id="from-currency">
+                        <option value="BRL">R$ Real brasileiro</option>
+                        <option value="USD">US$ Dólar americano</option>
+                        <option value="EUR">€ Euro</option>
+                        <option value="GBP">£ Libra</option>
+                        <option value="BTC">₿ Bitcoin</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Converter para</label>
+                    <select id="to-currency">
+                        <option value="USD">US$ Dólar americano</option>
+                        <option value="EUR">€ Euro</option>
+                        <option value="GBP">£ Libra</option>
+                        <option value="BTC">₿ Bitcoin</option>
+                        <option value="BRL">R$ Real brasileiro</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Valor</label>
+                    <input type="number" id="amount" placeholder="R$ 10.000,00">
+                </div>
+
+                <button id="convert-btn">Converter</button>
+
+                <div class="result" id="result">
+                    <div class="currency-box">
+                        <img src="assets/brasil 2-2.png" class="currency-icon" id="from-icon" alt="Moeda origem">
+                        <p id="from-text">R$ 10.000,00</p>
+                    </div>
+
+                    <div class="arrow">
+                        <img src="assets/Vector@2x-2.png" alt="Seta para baixo">
+                    </div>
+
+                    <div class="currency-box">
+                        <img src="assets/estados-unidos (1) 1.png" class="currency-icon" id="to-icon" alt="Moeda destino">
+                        <p id="to-text">US$ 2.000,00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
