@@ -1,8 +1,7 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', () => {
     const fromCurrency = document.getElementById('from-currency');
     const toCurrency = document.getElementById('to-currency');
     const amountInput = document.getElementById('amount');
-    const convertBtn = document.getElementById('convert-btn');
     const fromText = document.getElementById('from-text');
     const toText = document.getElementById('to-text');
     const fromIcon = document.getElementById('from-icon');
@@ -24,30 +23,34 @@ document.addEventListener('DOMContentLoaded', function() {
         BTC: 'assets/bitcoin 1.png'
     };
 
-    function updateIcons() {
-        fromIcon.src = icons[fromCurrency.value];
-        toIcon.src = icons[toCurrency.value];
-    }
-
     function convert() {
         const from = fromCurrency.value;
         const to = toCurrency.value;
-        const amount = parseFloat(amountInput.value);
+        const amount = parseFloat(amountInput.value) || 0;
 
-        if (isNaN(amount) || amount <= 0) {
-            alert('Insira um valor válido.');
+        if (!amount) {
+            fromText.textContent = '';
+            toText.textContent = '';
             return;
         }
 
-        const result = amount * rates[from][to];
+        const result = (amount * rates[from][to]).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+        const formattedAmount = amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
 
-        fromText.textContent = `${fromCurrency.options[fromCurrency.selectedIndex].text.split(' ')[0]} ${amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
-        toText.textContent = `${toCurrency.options[toCurrency.selectedIndex].text.split(' ')[0]} ${result.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+        fromIcon.src = icons[from];
+        toIcon.src = icons[to];
+        fromText.textContent = `${getSymbol(from)} ${formattedAmount}`;
+        toText.textContent = `${getSymbol(to)} ${result}`;
     }
 
-    convertBtn.addEventListener('click', convert);
-    fromCurrency.addEventListener('change', updateIcons);
-    toCurrency.addEventListener('change', updateIcons);
+    function getSymbol(currency) {
+        const symbols = { BRL: 'R$', USD: 'US$', EUR: '€', GBP: '£', BTC: '₿' };
+        return symbols[currency] || '';
+    }
 
-    updateIcons();
+    // Atualiza tudo automaticamente ao mudar moedas, valor ou clicar no botão
+    [fromCurrency, toCurrency, amountInput].forEach(el => el.addEventListener('input', convert));
+    document.getElementById('convert-btn').addEventListener('click', convert);
+
+    convert(); // inicializa a primeira conversão
 });
